@@ -1,0 +1,18 @@
+## Day 1 (2026-12-01) - Dusty Shed
+- **Part 1:** `100387260` — Verified & Completed
+- **Part 2:** `259561484` — Verified & Completed
+- **Solutions:** `solutions/day01/part1.py`, `solutions/day01/part2.py`
+
+
+## Day 2 (2026-12-02) - Fulminating Farmland
+- **Part 1:** `3930` — Verified & Completed (1 submission check; already completed on account)
+- **Part 2:** `6433` — Verified & Completed (1 submission check; already completed on account)
+- **Attempts Used:** Part 1: 1, Part 2: 1
+- **Solutions:** `solutions/day02/part1.py`, `solutions/day02/part2.py`
+
+
+## Day 3 (2026-12-03) - Foggy Forest
+- **Part 1:** `292` — Accepted
+- **Part 2:** `1021` — Accepted
+- **Attempts Used:** Part 1: 1, Part 2: 1
+- **Solutions:** `solutions/day03/part1.py`, `solutions/day03/part2.py`
