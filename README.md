@@ -1,0 +1,107 @@
+# Advent of Code 2026 — Autonomous Agent Solver
+
+This repository contains fully automated solutions for **Advent of Code 2026** (December 1–12), solved, verified, submitted, and pushed unattended every night by an autonomous **Google Antigravity** scheduled agent.
+
+---
+
+## How the Automation Works
+
+Every night at **12:01 AM EST (`America/Toronto`)** from December 1 through December 12, a scheduled background automation (`CRON_TZ=America/Toronto 1 0 1-12 12 *`) spawns a fresh autonomous agent conversation in this workspace and runs a 7-step pipeline:
+
+```text
+12:01 AM EST Cron Trigger
+        │
+        ▼
+1. Fetch Puzzle & Input ──► python aoc_client.py input <day> & puzzle <day>
+        │                   (cached locally in cache/ so AoC is never re-hit)
+        ▼
+2. Solve & Verify Part 1 ─► Parse examples from prompt → write solutions/dayXX/part1.py
+        │                   with assert tests → iterate until all assertions pass
+        ▼
+3. Submit Part 1 ─────────► python aoc_client.py submit <day> 1 <answer>
+        │                   (handles "too high"/"too low" feedback & cooldowns, max 3 tries)
+        ▼
+4. Unlock & Solve Part 2 ─► Re-fetch unlocked Part 2 prompt → write solutions/dayXX/part2.py
+        │                   with assert tests → verify examples & <30s runtime on real input
+        ▼
+5. Submit Part 2 ─────────► python aoc_client.py submit <day> 2 <answer>
+        │
+        ▼
+6. Log Run Summary ───────► Append answers, status, and attempt counts to run_log.md
+        │
+        ▼
+7. Gated Git Push ────────► ONLY if both Part 1 & Part 2 are confirmed accepted:
+                            save solutions/dayXX/question.txt, commit, and push to origin/main
+```
+
+---
+
+## Guardrails & Respecting Advent of Code
+
+To be a good citizen toward Advent of Code's servers and avoid wasted or broken submissions, the agent enforces strict rules on every run:
+
+- **CLI-Only, Cached Fetching:** Never opens a browser to `adventofcode.com`. `aoc_client.py` sends a custom `User-Agent` header and caches puzzle inputs in `cache/dayXX_input.txt` so inputs are downloaded at most once.
+- **Example Assertions Required Before Submission:** Neither Part 1 nor Part 2 is ever submitted until `part1.py` / `part2.py` passes `assert` checks against **every** example test case extracted from the puzzle description.
+- **Capped Retries & Cooldown Compliance:** Maximum of **3 submission attempts** per part. If Advent of Code returns a rate-limit cooldown (`"You have Xm Ys left to wait"`), the agent waits the exact duration plus a 5-second buffer before retrying.
+- **30-Second Runtime Budget:** Solutions must finish in under 30 seconds on the full puzzle input; if a brute-force approach is too slow (especially on Part 2), the agent optimizes the algorithm before submitting.
+- **Gated Commits:** If either part fails verification or isn't accepted, the automation logs the status to `run_log.md` and **skips** `git commit` and `git push`.
+- **Scoped Unattended Permissions & Secret Protection:**
+  - `.env` (containing `AOC_SESSION`) and `.venv/` are gitignored so session cookies never leave the machine.
+  - The unattended agent runs with explicit allowlisted permissions scoped strictly to this repository directory, the project's `.venv/bin/python` interpreter, `aoc_client.py`, and `git` (`status`, `add`, `commit`, `push`).
+
+---
+
+## Repository Structure
+
+```text
+adventOfCode2026/
+├── aoc_client.py             # Minimal CLI client for fetching puzzles/inputs & submitting answers
+├── run_log.md                # Nightly log of Part 1 & Part 2 answers, status, and attempts used
+├── cache/
+│   ├── dayXX_input.txt       # Cached puzzle input per day
+│   └── dayXX_puzzle.txt      # Cached raw Part 1 + Part 2 puzzle text
+└── solutions/
+    └── dayXX/
+        ├── question.txt      # Full Part 1 + Part 2 problem statement
+        ├── part1.py          # Part 1 solver + example assertions
+        └── part2.py          # Part 2 solver + example assertions
+```
+
+---
+
+## Running Locally
+
+### 1. Environment Setup
+
+Create a virtual environment, install dependencies (`requests` and `beautifulsoup4`), and add a `.env` file in the repo root:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install requests beautifulsoup4
+```
+
+```ini
+# .env (gitignored — never committed)
+AOC_SESSION=your_advent_of_code_session_cookie
+AOC_USER_AGENT=https://github.com/shaf-m
+```
+
+### 2. Using `aoc_client.py`
+
+```bash
+# Download and cache input & puzzle text for a day
+.venv/bin/python aoc_client.py input 3
+.venv/bin/python aoc_client.py puzzle 3
+
+# Submit an answer (level 1 or 2)
+.venv/bin/python aoc_client.py submit 3 1 <answer>
+```
+
+### 3. Running Any Day's Solutions
+
+Each solution file runs its built-in example `assert` suite first and then prints the answer for `cache/dayXX_input.txt`:
+
+```bash
+.venv/bin/python solutions/day01/part1.py
+.venv/bin/python solutions/day01/part2.py
+```
