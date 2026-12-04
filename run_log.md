@@ -16,3 +16,11 @@
 - **Part 2:** `1021` — Accepted
 - **Attempts Used:** Part 1: 1, Part 2: 1
 - **Solutions:** `solutions/day03/part1.py`, `solutions/day03/part2.py`
+
+
+
+## Day 4 (2026-12-04) - Perilous Pier
+- **Part 1:** `8078` — Accepted
+- **Part 2:** `1857` — Accepted
+- **Attempts Used:** Part 1: 1, Part 2: 1
+- **Solutions:** `solutions/day04/part1.py`, `solutions/day04/part2.py`
