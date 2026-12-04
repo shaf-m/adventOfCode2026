@@ -1,4 +1,4 @@
-# Advent of Code 2026 — Autonomous Agent Solver
+# Advent of Code 2026 — Autonomous Agentic Solution Pipeline
 
 This repository contains fully automated solutions for **Advent of Code 2026** (December 1–12), solved, verified, submitted, and pushed unattended every night by an autonomous **Google Antigravity** scheduled agent.
 
