@@ -6,23 +6,23 @@ This repository contains fully automated solutions for **Advent of Code 2026** (
 
 ## How the Automation Works
 
-Every night at **12:01 AM EST (`America/Toronto`)** from December 1 through December 12, a scheduled background automation (`CRON_TZ=America/Toronto 1 0 1-12 12 *`) spawns a fresh autonomous agent conversation in this workspace and runs a 7-step pipeline:
+Every night at **12:00 AM EST (`America/Toronto`)** from December 1 through December 12, a scheduled background automation (`CRON_TZ=America/Toronto 0 0 1-12 12 *`) spawns a fresh autonomous agent conversation in this workspace and runs a 7-step pipeline:
 
 ```text
-12:01 AM EST Cron Trigger
+12:00 AM EST Cron Trigger
         │
         ▼
-1. Fetch Puzzle & Input ──► python aoc_client.py input <day> & puzzle <day>
-        │                   (cached locally in cache/ so AoC is never re-hit)
+1. Fetch Puzzle & Input ──► python aoc_client.py input <day> & puzzle <day> 1
+        │                   (settle guard waits until 00:00:03–00:00:05 EST + polite GET retries)
         ▼
 2. Solve & Verify Part 1 ─► Parse examples from prompt → write solutions/dayXX/part1.py
         │                   with assert tests → iterate until all assertions pass
         ▼
 3. Submit Part 1 ─────────► python aoc_client.py submit <day> 1 <answer>
-        │                   (handles "too high"/"too low" feedback & cooldowns, max 3 tries)
+        │                   (single POST, handles "too high"/"too low" & cooldowns, max 3 tries)
         ▼
-4. Unlock & Solve Part 2 ─► Re-fetch unlocked Part 2 prompt → write solutions/dayXX/part2.py
-        │                   with assert tests → verify examples & <30s runtime on real input
+4. Unlock & Solve Part 2 ─► python aoc_client.py puzzle <day> 2 (verifies 2 <article> parts)
+        │                   → write solutions/dayXX/part2.py with assert tests & <30s runtime
         ▼
 5. Submit Part 2 ─────────► python aoc_client.py submit <day> 2 <answer>
         │
@@ -40,6 +40,8 @@ Every night at **12:01 AM EST (`America/Toronto`)** from December 1 through Dece
 
 To be a good citizen toward Advent of Code's servers and avoid wasted or broken submissions, the agent enforces strict rules on every run:
 
+- **Midnight Settle Guard (`00:00:03`–`00:00:05` EST):** If `aoc_client.py` is invoked right at `00:00:00` (or up to 90s early due to clock skew), it sleeps locally until `00:00:03`–`00:00:05` EST before sending the first HTTP packet—avoiding pre-unlock `404`s.
+- **`GET`-Only Polite Exponential Backoff:** `input` and `puzzle` (`GET`) retry up to **7 attempts** with exponential backoff capped at `30s` (`~3s → 6s → 12s → 24s → 30s`, ~2 min max) and validate response bodies + `min_parts` via atomic writes so transient `5xx` spikes or partial pages never corrupt `cache/`. `submit` (`POST`) is **never** auto-retried so a network timeout cannot double-submit and trigger AoC's rate-limit cooldown.
 - **CLI-Only, Cached Fetching:** Never opens a browser to `adventofcode.com`. `aoc_client.py` sends a custom `User-Agent` header and caches puzzle inputs in `cache/dayXX_input.txt` so inputs are downloaded at most once.
 - **Example Assertions Required Before Submission:** Neither Part 1 nor Part 2 is ever submitted until `part1.py` / `part2.py` passes `assert` checks against **every** example test case extracted from the puzzle description.
 - **Capped Retries & Cooldown Compliance:** Maximum of **3 submission attempts** per part. If Advent of Code returns a rate-limit cooldown (`"You have Xm Ys left to wait"`), the agent waits the exact duration plus a 5-second buffer before retrying.
