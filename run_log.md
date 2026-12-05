@@ -24,3 +24,11 @@
 - **Part 2:** `1857` — Accepted
 - **Attempts Used:** Part 1: 1, Part 2: 1
 - **Solutions:** `solutions/day04/part1.py`, `solutions/day04/part2.py`
+
+
+
+## Day 5 (2026-12-05) - Rhythmic Factory
+- **Part 1:** `27045` — Accepted
+- **Part 2:** `40365486` — Accepted
+- **Attempts Used:** Part 1: 1, Part 2: 1
+- **Solutions:** `solutions/day05/part1.py`, `solutions/day05/part2.py`
