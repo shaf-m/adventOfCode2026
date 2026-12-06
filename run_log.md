@@ -32,3 +32,11 @@
 - **Part 2:** `40365486` — Accepted
 - **Attempts Used:** Part 1: 1, Part 2: 1
 - **Solutions:** `solutions/day05/part1.py`, `solutions/day05/part2.py`
+
+
+
+## Day 6 (2026-12-06) - Obscured Airfield
+- **Part 1:** `700` — Accepted
+- **Part 2:** `34,50` — Accepted
+- **Attempts Used:** Part 1: 1, Part 2: 1
+- **Solutions:** `solutions/day06/part1.py`, `solutions/day06/part2.py`
