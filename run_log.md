@@ -40,3 +40,11 @@
 - **Part 2:** `34,50` — Accepted
 - **Attempts Used:** Part 1: 1, Part 2: 1
 - **Solutions:** `solutions/day06/part1.py`, `solutions/day06/part2.py`
+
+
+
+## Day 7 (2026-12-07) - Lava Flows
+- **Part 1:** `11331,11094` — Accepted
+- **Part 2:** `19932,13975` — Accepted
+- **Attempts Used:** Part 1: 1, Part 2: 1
+- **Solutions:** `solutions/day07/part1.py`, `solutions/day07/part2.py`
