@@ -48,3 +48,11 @@
 - **Part 2:** `19932,13975` — Accepted
 - **Attempts Used:** Part 1: 1, Part 2: 1
 - **Solutions:** `solutions/day07/part1.py`, `solutions/day07/part2.py`
+
+
+
+## Day 8 (2026-12-08) - Word Pass
+- **Part 1:** `shjgrcqwhjqcshqc` — Accepted
+- **Part 2:** `csjhwqgrccjgrcsh` — Accepted
+- **Attempts Used:** Part 1: 1, Part 2: 1
+- **Solutions:** `solutions/day08/part1.py`, `solutions/day08/part2.py`
