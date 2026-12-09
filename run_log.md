@@ -56,3 +56,11 @@
 - **Part 2:** `csjhwqgrccjgrcsh` — Accepted
 - **Attempts Used:** Part 1: 1, Part 2: 1
 - **Solutions:** `solutions/day08/part1.py`, `solutions/day08/part2.py`
+
+
+
+## Day 9 (2026-12-09) - Peaceful Parlor
+- **Part 1:** `8037864807` — Accepted
+- **Part 2:** `8717485859` — Accepted
+- **Attempts Used:** Part 1: 1, Part 2: 1
+- **Solutions:** `solutions/day09/part1.py`, `solutions/day09/part2.py`
