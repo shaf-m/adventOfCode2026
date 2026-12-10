@@ -64,3 +64,10 @@
 - **Part 2:** `8717485859` — Accepted
 - **Attempts Used:** Part 1: 1, Part 2: 1
 - **Solutions:** `solutions/day09/part1.py`, `solutions/day09/part2.py`
+
+
+## Day 10 (2026-12-10) - Icy Expanse
+- **Part 1:** `39055785984` — Accepted
+- **Part 2:** `821887500` — Accepted
+- **Attempts Used:** Part 1: 1, Part 2: 1
+- **Solutions:** `solutions/day10/part1.py`, `solutions/day10/part2.py`
