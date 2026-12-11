@@ -71,3 +71,11 @@
 - **Part 2:** `821887500` — Accepted
 - **Attempts Used:** Part 1: 1, Part 2: 1
 - **Solutions:** `solutions/day10/part1.py`, `solutions/day10/part2.py`
+
+
+
+## Day 11 (2026-12-11) - Sprawling Warehouse
+- **Part 1:** `20182272` — Accepted
+- **Part 2:** `128266980259392` — Accepted
+- **Attempts Used:** Part 1: 1, Part 2: 1
+- **Solutions:** `solutions/day11/part1.py`, `solutions/day11/part2.py`
