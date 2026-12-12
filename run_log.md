@@ -79,3 +79,10 @@
 - **Part 2:** `128266980259392` — Accepted
 - **Attempts Used:** Part 1: 1, Part 2: 1
 - **Solutions:** `solutions/day11/part1.py`, `solutions/day11/part2.py`
+
+
+## Day 12 (2026-12-12) - Unfathomable Workshop
+- **Part 1:** `932095641549056` — Accepted
+- **Part 2:** `0` (Final Star / Mission Complete) — Accepted
+- **Attempts Used:** Part 1: 1, Part 2: 1
+- **Solutions:** `solutions/day12/part1.py`, `solutions/day12/part2.py`
