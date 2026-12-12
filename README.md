@@ -2,6 +2,10 @@
 
 This repository contains fully automated solutions for **Advent of Code 2026** (December 1–12), solved, verified, submitted, and pushed unattended every night by an autonomous **Google Antigravity** scheduled agent.
 
+![Automations Dashboard](assets/automations_dashboard.jpg)
+
+See [`automation_prompt.md`](automation_prompt.md) for the exact system prompt executed on every scheduled midnight run, and [`run_log.md`](run_log.md) for the full 12-day run history (24/24 stars, 1st-attempt acceptance across every day).
+
 ---
 
 ## How the Automation Works
@@ -57,8 +61,11 @@ To be a good citizen toward Advent of Code's servers and avoid wasted or broken 
 
 ```text
 adventOfCode2026/
-├── aoc_client.py             # Minimal CLI client for fetching puzzles/inputs & submitting answers
+├── aoc_client.py             # CLI client for fetching puzzles/inputs & submitting answers
+├── automation_prompt.md      # Exact prompt executed by the midnight Antigravity automation
 ├── run_log.md                # Nightly log of Part 1 & Part 2 answers, status, and attempts used
+├── assets/
+│   └── automations_dashboard.jpg
 ├── cache/
 │   ├── dayXX_input.txt       # Cached puzzle input per day
 │   └── dayXX_puzzle.txt      # Cached raw Part 1 + Part 2 puzzle text
