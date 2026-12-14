@@ -2,10 +2,6 @@
 
 This repository contains fully automated solutions for **Advent of Code 2026** (December 1–12), solved, verified, submitted, and pushed unattended every night by an autonomous **Google Antigravity** scheduled agent.
 
-![Automations Dashboard](assets/automations_dashboard.jpg)
-
-See [`automation_prompt.md`](automation_prompt.md) for the exact system prompt executed on every scheduled midnight run, and [`run_log.md`](run_log.md) for the full 12-day run history (24/24 stars, 1st-attempt acceptance across every day).
-
 ---
 
 ## Algorithm Visualizations (Days 1–12)
@@ -14,33 +10,33 @@ Every day's solver and core algorithm is visualized directly against the real pu
 
 | Day 01 — Dusty Shed | Day 02 — Fulminating Farmland |
 | :---: | :---: |
-| ![Day 1](assets/visualizations/day01.gif)<br/>Streaming `Counter` frequency histogram ([P1](solutions/day01/part1.py) · [P2](solutions/day01/part2.py)) | ![Day 2](assets/visualizations/day02.gif)<br/>Rainbow track race: original vs greedy max-step ([P1](solutions/day02/part1.py) · [P2](solutions/day02/part2.py)) |
+| ![Day 1](assets/visualizations/day01.gif)<br/>**Frequency Counting** ([P1](solutions/day01/part1.py) · [P2](solutions/day01/part2.py) · [Q](solutions/day01/question.txt))<br/><sub>Tallies crate IDs in $O(N)$ with `collections.Counter`, then multiplies the 3 most frequent IDs (P1) and 3 least frequent IDs (P2).</sub> | ![Day 2](assets/visualizations/day02.gif)<br/>**Modular Simulation & Greedy Rearrangement** ([P1](solutions/day02/part1.py) · [P2](solutions/day02/part2.py) · [Q](solutions/day02/question.txt))<br/><sub>Computes cyclic distance `(target - curr - 1) % 6 + 1` along `roygbv` (P1), then greedily groups colors in descending distance order from `curr` to maximize every jump (P2).</sub> |
 
 | Day 03 — Foggy Forest | Day 04 — Perilous Pier |
 | :---: | :---: |
-| ![Day 3](assets/visualizations/day03.gif)<br/>$O(T^2)$ axis-aligned & 90°-rotated square sweep ([P1](solutions/day03/part1.py) · [P2](solutions/day03/part2.py)) | ![Day 4](assets/visualizations/day04.gif)<br/>Barcode period tester & bitset conflict sieve ([P1](solutions/day04/part1.py) · [P2](solutions/day04/part2.py)) |
+| ![Day 3](assets/visualizations/day03.gif)<br/>**$O(T^2)$ Vector Rotation & $O(1)$ Grid Lookup** ([P1](solutions/day03/part1.py) · [P2](solutions/day03/part2.py) · [Q](solutions/day03/question.txt))<br/><sub>Iterates over tree pairs `(r1,c1) → (r2,c2)`, rotates `(dr,dc)` by 90° clockwise to derive the other two corners, and checks both in $O(1)$—axis-aligned only (P1) and all rotated squares (P2).</sub> | ![Day 4](assets/visualizations/day04.gif)<br/>**Modular Period Testing & Bitset Conflict Sieve** ([P1](solutions/day04/part1.py) · [P2](solutions/day04/part2.py) · [Q](solutions/day04/question.txt))<br/><sub>Finds the shortest wildcard-compatible period per barcode (P1), then scales to the full 20k-char stream using per-color bitmasks `(mask[c] << d) & others[c]` and a multiple sieve `not any(bad[p::p])` (P2).</sub> |
 
 | Day 05 — Rhythmic Factory | Day 06 — Obscured Airfield |
 | :---: | :---: |
-| ![Day 5](assets/visualizations/day05.gif)<br/>Calculator BFS state-space flood over `0..9,999` ([P1](solutions/day05/part1.py) · [P2](solutions/day05/part2.py)) | ![Day 6](assets/visualizations/day06.gif)<br/>Dual-corner BFS grid unfolding & $D_4$ alignment ([P1](solutions/day06/part1.py) · [P2](solutions/day06/part2.py)) |
+| ![Day 5](assets/visualizations/day05.gif)<br/>**Depth-Limited & Full State-Space BFS** ([P1](solutions/day05/part1.py) · [P2](solutions/day05/part2.py) · [Q](solutions/day05/question.txt))<br/><sub>Treats calculator values as graph nodes and buttons (`*`, `/`, `oct`, `bksp`, `a->b`) as edges; explores 3-press reachability (P1) and floods the entire `0..9,999` reachable component via BFS (P2).</sub> | ![Day 6](assets/visualizations/day06.gif)<br/>**Dual-Corner BFS Unfolding & $D_4$ Alignment** ([P1](solutions/day06/part1.py) · [P2](solutions/day06/part2.py) · [Q](solutions/day06/question.txt))<br/><sub>Locates degree-2 corners and recovers exact `(r,c)` lattice coordinates from two BFS distance maps `d0, d1` to find the center (P1), then tests all 8 dihedral symmetries ($D_4$) against 3 anchors to locate node `2026` (P2).</sub> |
 
 | Day 07 — Lava Flows | Day 08 — Word Pass |
 | :---: | :---: |
-| ![Day 7](assets/visualizations/day07.gif)<br/>Constraint propagation & exact rational RREF ([P1](solutions/day07/part1.py) · [P2](solutions/day07/part2.py)) | ![Day 8](assets/visualizations/day08.gif)<br/>$O(\log N)$ triangular-index fold-back from $10^{14}$ ([P1](solutions/day08/part1.py) · [P2](solutions/day08/part2.py)) |
+| ![Day 7](assets/visualizations/day07.gif)<br/>**Constraint Propagation & Sparse Rational RREF** ([P1](solutions/day07/part1.py) · [P2](solutions/day07/part2.py) · [Q](solutions/day07/question.txt))<br/><sub>Propagates known anchors through offset and midpoint rules to solve `SHOVEL` (P1), then isolates the coupled unknown component and solves it exactly via sparse `Fraction` Gaussian elimination (RREF) for `X` (P2).</sub> | ![Day 8](assets/visualizations/day08.gif)<br/>**$O(\log N)$ Triangular-Index Fold-Back** ([P1](solutions/day08/part1.py) · [P2](solutions/day08/part2.py) · [Q](solutions/day08/question.txt))<br/><sub>Simulates reversed-chunk string growth directly (P1), then maps indices at $10^{14}$ backward in ~30 hops using `n = (isqrt(8x+1)+1)//2` until landing directly on the origin seed character (P2).</sub> |
 
 | Day 09 — Peaceful Parlor | Day 10 — Icy Expanse |
 | :---: | :---: |
-| ![Day 9](assets/visualizations/day09.gif)<br/>Pipe propagation, DSU subtour elimination & loop trace ([P1](solutions/day09/part1.py) · [P2](solutions/day09/part2.py)) | ![Day 10](assets/visualizations/day10.gif)<br/>Pairwise-heuristic A* synchronized multi-robot maze ([P1](solutions/day10/part1.py) · [P2](solutions/day10/part2.py)) |
+| ![Day 9](assets/visualizations/day09.gif)<br/>**Degree-2 Propagation, DSU Subtour Blocking & Search** ([P1](solutions/day09/part1.py) · [P2](solutions/day09/part2.py) · [Q](solutions/day09/question.txt))<br/><sub>Forces pipe edges wherever a cell already has 2 open or 2 blocked sides (P1), then adds Union-Find (DSU) subtour elimination + backtracking to guarantee a single closed Hamiltonian loop (P2).</sub> | ![Day 10](assets/visualizations/day10.gif)<br/>**Shortest-Path BFS & Pairwise-Heuristic A*** ([P1](solutions/day10/part1.py) · [P2](solutions/day10/part2.py) · [Q](solutions/day10/question.txt))<br/><sub>Sums independent robot-to-shelter BFS distances (P1), then solves synchronized multi-robot broadcast control using A* guided by precomputed exact pairwise minimum broadcast distances (P2).</sub> |
 
 | Day 11 — Sprawling Warehouse | Day 12 — Unfathomable Workshop |
 | :---: | :---: |
-| ![Day 11](assets/visualizations/day11.gif)<br/>Exact reverse preimage interval splitting & merging ([P1](solutions/day11/part1.py) · [P2](solutions/day11/part2.py)) | ![Day 12](assets/visualizations/day12.gif)<br/>Recursive fractal room expansion & portal Dijkstra DP ([P1](solutions/day12/part1.py) · [P2](solutions/day12/part2.py)) |
+| ![Day 11](assets/visualizations/day11.gif)<br/>**Forward Execution & Reverse Interval Preimage** ([P1](solutions/day11/part1.py) · [P2](solutions/day11/part2.py) · [Q](solutions/day11/question.txt))<br/><sub>Runs the conditional affine program forward from `acc = 2026` (P1), then works backward from `[2026, 2026]` by shifting, reflecting, splitting, and merging disjoint intervals to count all $1.28 \times 10^{14}$ valid inputs (P2).</sub> | ![Day 12](assets/visualizations/day12.gif)<br/>**Recursive Fractal Room Portal Dijkstra DP** ([P1](solutions/day12/part1.py) · [P2](solutions/day12/part2.py) · [Q](solutions/day12/question.txt))<br/><sub>Computes 4-portal (`T,R,B,L`) shortest distances on mundane rooms via BFS, then builds each recursion level bottom-up using Dijkstra over the $k \times k$ sub-room portal graph up to expansion level 8.</sub> |
 
 ---
 
 ## How the Automation Works
 
-Every night at **12:00 AM EST (`America/Toronto`)** from December 1 through December 12, a scheduled background automation (`CRON_TZ=America/Toronto 0 0 1-12 12 *`) spawns a fresh autonomous agent conversation in this workspace and runs a 7-step pipeline:
+Every night at **12:00 AM EST (`America/Toronto`)** from December 1 through December 12, a scheduled background automation (`CRON_TZ=America/Toronto 0 0 1-12 12 *`) spawns a fresh autonomous agent conversation in this workspace and runs an 8-step pipeline:
 
 ```text
 12:00 AM EST Cron Trigger
@@ -64,9 +60,18 @@ Every night at **12:00 AM EST (`America/Toronto`)** from December 1 through Dece
 6. Log Run Summary ───────► Append answers, status, and attempt counts to run_log.md
         │
         ▼
-7. Gated Git Push ────────► ONLY if both Part 1 & Part 2 are confirmed accepted:
+7. Generate Algorithm GIF ─► Render day's algorithm visualization against real input into
+        │                   assets/visualizations/dayXX.gif (Pillow + ffmpeg palettegen)
+        ▼
+8. Gated Git Push ────────► ONLY if both Part 1 & Part 2 are confirmed accepted:
                             save solutions/dayXX/question.txt, commit, and push to origin/main
 ```
+
+### Automations Dashboard & Run History
+
+![Automations Dashboard](assets/automations_dashboard.jpg)
+
+See [`automation_prompt.md`](automation_prompt.md) for the exact system prompt executed on every scheduled midnight run, and [`run_log.md`](run_log.md) for the full 12-day run history (24/24 stars, 1st-attempt acceptance across every day).
 
 ---
 
