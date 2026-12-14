@@ -8,6 +8,36 @@ See [`automation_prompt.md`](automation_prompt.md) for the exact system prompt e
 
 ---
 
+## Algorithm Visualizations (Days 1–12)
+
+Every day's solver and core algorithm is visualized directly against the real puzzle inputs (`visualizations/generate_all.py`):
+
+| Day 01 — Dusty Shed | Day 02 — Fulminating Farmland |
+| :---: | :---: |
+| ![Day 1](assets/visualizations/day01.gif)<br/>Streaming `Counter` frequency histogram ([P1](solutions/day01/part1.py) · [P2](solutions/day01/part2.py)) | ![Day 2](assets/visualizations/day02.gif)<br/>Rainbow track race: original vs greedy max-step ([P1](solutions/day02/part1.py) · [P2](solutions/day02/part2.py)) |
+
+| Day 03 — Foggy Forest | Day 04 — Perilous Pier |
+| :---: | :---: |
+| ![Day 3](assets/visualizations/day03.gif)<br/>$O(T^2)$ axis-aligned & 90°-rotated square sweep ([P1](solutions/day03/part1.py) · [P2](solutions/day03/part2.py)) | ![Day 4](assets/visualizations/day04.gif)<br/>Barcode period tester & bitset conflict sieve ([P1](solutions/day04/part1.py) · [P2](solutions/day04/part2.py)) |
+
+| Day 05 — Rhythmic Factory | Day 06 — Obscured Airfield |
+| :---: | :---: |
+| ![Day 5](assets/visualizations/day05.gif)<br/>Calculator BFS state-space flood over `0..9,999` ([P1](solutions/day05/part1.py) · [P2](solutions/day05/part2.py)) | ![Day 6](assets/visualizations/day06.gif)<br/>Dual-corner BFS grid unfolding & $D_4$ alignment ([P1](solutions/day06/part1.py) · [P2](solutions/day06/part2.py)) |
+
+| Day 07 — Lava Flows | Day 08 — Word Pass |
+| :---: | :---: |
+| ![Day 7](assets/visualizations/day07.gif)<br/>Constraint propagation & exact rational RREF ([P1](solutions/day07/part1.py) · [P2](solutions/day07/part2.py)) | ![Day 8](assets/visualizations/day08.gif)<br/>$O(\log N)$ triangular-index fold-back from $10^{14}$ ([P1](solutions/day08/part1.py) · [P2](solutions/day08/part2.py)) |
+
+| Day 09 — Peaceful Parlor | Day 10 — Icy Expanse |
+| :---: | :---: |
+| ![Day 9](assets/visualizations/day09.gif)<br/>Pipe propagation, DSU subtour elimination & loop trace ([P1](solutions/day09/part1.py) · [P2](solutions/day09/part2.py)) | ![Day 10](assets/visualizations/day10.gif)<br/>Pairwise-heuristic A* synchronized multi-robot maze ([P1](solutions/day10/part1.py) · [P2](solutions/day10/part2.py)) |
+
+| Day 11 — Sprawling Warehouse | Day 12 — Unfathomable Workshop |
+| :---: | :---: |
+| ![Day 11](assets/visualizations/day11.gif)<br/>Exact reverse preimage interval splitting & merging ([P1](solutions/day11/part1.py) · [P2](solutions/day11/part2.py)) | ![Day 12](assets/visualizations/day12.gif)<br/>Recursive fractal room expansion & portal Dijkstra DP ([P1](solutions/day12/part1.py) · [P2](solutions/day12/part2.py)) |
+
+---
+
 ## How the Automation Works
 
 Every night at **12:00 AM EST (`America/Toronto`)** from December 1 through December 12, a scheduled background automation (`CRON_TZ=America/Toronto 0 0 1-12 12 *`) spawns a fresh autonomous agent conversation in this workspace and runs a 7-step pipeline:
@@ -65,7 +95,10 @@ adventOfCode2026/
 ├── automation_prompt.md      # Exact prompt executed by the midnight Antigravity automation
 ├── run_log.md                # Nightly log of Part 1 & Part 2 answers, status, and attempts used
 ├── assets/
-│   └── automations_dashboard.jpg
+│   ├── automations_dashboard.jpg
+│   └── visualizations/
+│       └── day01.gif .. day12.gif  # Algorithm visualization GIFs for all 12 days
+├── visualizations/           # Python scripts to regenerate all 12 GIFs
 ├── cache/
 │   ├── dayXX_input.txt       # Cached puzzle input per day
 │   └── dayXX_puzzle.txt      # Cached raw Part 1 + Part 2 puzzle text
